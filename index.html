@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cikgu Faqihah | English Teacher Studio 2027</title>
+<meta name="claude:search" content="A personal English teaching website for Cikgu Faqihah at SMK Sri Tanjung, 2027. A swipeable carousel opens ten sections such as DSKP, RPT, RPH, PBD, marks, timetable and student work. Blue, yellow and lilac glass design with stickers and an owner-only admin dashboard.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f8ff;--ink:#1c2a5e;--soft:#54618c;--card:#ffffff;--wine:#3552c8;--on:#ffffff;--glass:rgba(255,255,255,.5);--tint:26%;--banana:#ffd94a;color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#141a33;--ink:#eef0ff;--soft:#b9c0e4;--card:#202849;--wine:#a9bcff;--on:#142056;--glass:rgba(40,50,95,.55);--tint:20%;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#141a33;--ink:#eef0ff;--soft:#b9c0e4;--card:#202849;--wine:#a9bcff;--on:#142056;--glass:rgba(40,50,95,.55);--tint:20%;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html{scroll-padding-top:env(safe-area-inset-top,0)}
+body{--c:#86aef5;font:400 16px/1.6 Nunito,system-ui,sans-serif;color:var(--ink);background:color-mix(in srgb,var(--c) var(--tint),var(--bg));transition:background-color .7s;min-height:100%}
+h1,h2,h3{font-family:'Baloo 2',system-ui,sans-serif;font-weight:600;line-height:1.15}
+button,.pick{font:800 .95rem Nunito,system-ui,sans-serif;cursor:pointer;color:inherit}
+:focus-visible,.pick:focus-within{outline:3px solid var(--wine);outline-offset:2px}
+header{text-align:center;padding:36px 20px 20px}
+h1{font-size:clamp(1.9rem,5vw,3.2rem)}
+header p{max-width:60ch;margin:10px auto 0;color:var(--soft)}
+header .motto{font:600 1.1rem 'Baloo 2',system-ui,sans-serif;color:var(--wine)}
+nav{position:sticky;top:env(safe-area-inset-top,0);z-index:5;display:flex;gap:6px;overflow-x:auto;width:max-content;max-width:calc(100% - 24px);margin:0 auto;padding:7px;border-radius:40px;background:var(--glass);backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);border:1px solid rgba(255,255,255,.55);box-shadow:inset 0 1px 0 #fff6,0 10px 30px #1c2a5e22;scrollbar-width:none}
+nav button{white-space:nowrap;border:0;background:none;padding:8px 14px;border-radius:30px;font-size:.8rem}
+nav button[aria-current=true]{background:var(--wine);color:var(--on)}
+#track{--w:min(78vw,440px);position:relative;display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:34px calc(50% - var(--w)/2);scrollbar-width:none}
+.card{flex:0 0 var(--w);scroll-snap-align:center;scroll-snap-stop:always;position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;padding:62px 26px;border-radius:36px;background:linear-gradient(165deg,color-mix(in srgb,var(--k) 55%,var(--card)),var(--card) 75%);box-shadow:0 18px 40px color-mix(in srgb,var(--k) 40%,transparent);transform:scale(.92);opacity:.6;transition:transform .4s,opacity .4s}
+.card.on{transform:none;opacity:1}
+.card h2{font-size:1.75rem;margin:14px 0 6px}
+.card p{color:var(--soft);margin-bottom:20px;max-width:32ch}
+.icon{font-size:4.6rem;line-height:1.3;height:150px;display:grid;place-items:center}
+.go{margin-top:auto;padding:6px;border-radius:40px;background:var(--glass);border:1.5px solid var(--wine)}
+.go button{border:0;border-radius:30px;background:var(--wine);color:var(--on);padding:11px 34px;font-size:1.05rem}
+.st{position:absolute;width:54px;height:54px;display:grid;place-items:center;font-size:1.6rem;border:4px solid #fff;border-radius:50%;background:radial-gradient(#1c2a5e40 1.2px,transparent 1.6px) 0 0/6px 6px,var(--s);box-shadow:0 4px 10px #0003;pointer-events:none}
+.st:nth-of-type(1){top:12px;left:12px;rotate:-12deg}
+.st:nth-of-type(2){top:16px;right:12px;rotate:10deg;border-radius:16px;--s:#ffd94a}
+.st:nth-of-type(3){bottom:14px;left:10px;rotate:8deg;border-radius:18px 50% 18px 50%;--s:#c9b6f2}
+.st:nth-of-type(4){bottom:12px;right:10px;rotate:-9deg;--s:#9fc5ff}
+.arrows{display:flex;justify-content:center;align-items:center;gap:18px;padding-bottom:36px}
+.arrows button{width:46px;height:46px;border-radius:50%;border:1px solid var(--wine);background:var(--glass);font-size:1.2rem}
+.arrows button:disabled{opacity:.3;cursor:default}
+.photo{width:132px;height:132px;border-radius:50%;object-fit:cover;border:5px solid #fff;box-shadow:0 8px 20px #0002;background:#e6defa}
+.pick{display:inline-block;margin:0 0 16px;padding:5px 14px;border:1px dashed var(--wine);border-radius:20px;font-size:.8rem}
+.pick input{position:absolute;opacity:0;width:1px;height:1px}
+#view{max-width:820px;margin:28px auto;padding:0 18px 40px}
+.panel{background:var(--card);border-radius:30px;padding:clamp(22px,5vw,40px);box-shadow:0 18px 40px #1c2a5e1c;border-top:10px solid var(--k)}
+.panel h2{font-size:2rem}
+.back{border:1px solid var(--wine);background:var(--glass);border-radius:30px;padding:8px 18px;margin-bottom:16px}
+.rows{display:grid;gap:10px;margin-top:20px;list-style:none;padding:0}
+.rows li{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 16px;padding:14px 18px;border-radius:18px;background:color-mix(in srgb,var(--k) 22%,var(--card))}
+.rows span{color:var(--soft)}
+.hero{display:block;width:100%;max-width:420px;margin:18px auto}
+.who{text-align:center;margin-top:16px}
+[hidden]{display:none!important}
+footer{text-align:center;padding:10px 20px 28px;color:var(--soft);font-size:.85rem}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}.menu button[aria-pressed=true],.primary{background:var(--wine)!important;color:var(--on)!important}
+#view button,#view .btn,#dlg button{border:1px solid var(--wine);border-radius:20px;padding:6px 14px;background:var(--card);cursor:pointer;font-weight:800}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--soft);border-radius:12px;padding:7px 10px;max-width:100%}
+a{color:var(--wine)}.btn input{width:1px;opacity:0;padding:0}
+dialog{width:min(560px,94vw);border:0;border-radius:24px;padding:22px;background:var(--card);color:var(--ink)}dialog label{display:block;margin:10px 0}dialog label>:not([type=checkbox]){display:block;width:100%}dialog img,dialog video{max-width:100%}dialog iframe{width:100%;height:60vh;border:0}
+.chart i{display:block;height:10px;border-radius:8px;background:var(--wine);margin:2px 0 10px}
+#toast{position:fixed;bottom:0;left:0;right:0;z-index:20;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));background:#1c2a5e;color:#fff;text-align:center}
+</style>
+</head>
+<body>
+<header>
+<h1>Cikgu Faqihah | English Teacher Studio 2027</h1>
+<p>Welcome to my personal English teaching workspace for 2027 at SMK Sri Tanjung, where lessons, assessments and students’ creations live together.</p>
+<p class="motto">“Teaching with Purpose, Learning with Creativity.”</p>
+</header>
+<nav id="tabs" aria-label="Sections"></nav>
+<main>
+<div id="home">
+<div id="track" aria-label="Section carousel" tabindex="0"></div>
+<div class="arrows"><button id="prev" aria-label="Previous section">←</button><span id="count" aria-live="polite"></span><button id="next" aria-label="Next section">→</button></div>
+</div>
+<div id="view" hidden></div>
+</main>
+<footer><a href="#admin">🔒 Admin</a></footer>
+<dialog id="dlg"></dialog><div id="toast" role="status" hidden></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script>
+// Add or edit sections here. rows = [title, detail] sample content.
+const S=[
+{id:'profil',name:'PROFIL GURU',c:'#86aef5',icon:'',st:'🍎 ✏️ 🎓 💐',d:'Meet the teacher behind the studio.',rows:[['Full name','Siti Nur Faqihah binti Imran'],['Subject','English Language'],['School','SMK Sri Tanjung'],['Academic year','2027']]},
+{id:'dskp',name:'DSKP',c:'#b9a7ee',icon:'📘',st:'📚 🔖 🎯 🧭',d:'Curriculum and assessment standards at a glance.',rows:[['Listening','Sample standard summary'],['Speaking','Sample standard summary'],['Reading','Sample standard summary'],['Writing','Sample standard summary']]},
+{id:'rpt',name:'RPT',c:'#ffd94a',icon:'🗓️',st:'📅 📌 🌱 ⭐',d:'The yearly teaching plan, week by week.',rows:[['Week 1','Getting to know you'],['Week 2','People and culture'],['Week 3','Health and environment']]},
+{id:'rph',name:'RPH',c:'#86aef5',icon:'📝',st:'🖍️ 💡 ⏰ 📎',d:'Daily lesson plans, ready for class.',rows:[['Reading lesson','Skimming a short article'],['Speaking lesson','Role play at a café'],['Writing lesson','A friendly email']]},
+{id:'pbd',name:'PBD',c:'#b9a7ee',icon:'🌟',st:'✅ 📈 🏅 🔍',d:'Classroom-based assessment and mastery levels.',rows:[['Listening','TP level: sample 4'],['Speaking','TP level: sample 3'],['Reading','TP level: sample 4'],['Writing','TP level: sample 3']]},
+{id:'soalan',name:'SOALAN',c:'#ffd94a',icon:'❓',st:'🧩 🖊️ 🤔 📄',d:'Question bank for quizzes and tests.',rows:[['Grammar quiz','Sample: 20 questions'],['Reading comprehension','Sample: 10 questions'],['Essay prompts','Sample: 5 prompts']]},
+{id:'markah',name:'MARKAH',c:'#86aef5',icon:'💯',st:'🏆 📊 🎖️ ✨',d:'Scores and progress in one place.',rows:[['Student A','78 / 100'],['Student B','85 / 100'],['Student C','69 / 100']]},
+{id:'jadual',name:'JADUAL KELAS',c:'#b9a7ee',icon:'⏰',st:'🔔 🕗 🏫 ☕',d:'Your teaching week at a glance.',rows:[['Monday','4 Sample A, 8:00 am'],['Tuesday','2 Sample B, 9:30 am'],['Thursday','5 Sample C, 11:00 am']]},
+{id:'senarai',name:'SENARAI KELAS & MURID',c:'#ffd94a',icon:'👩‍🏫',st:'🎒 👋 📋 🤝',d:'Classes and student name lists.',rows:[['2 Sample B','30 students (sample)'],['4 Sample A','32 students (sample)'],['5 Sample C','28 students (sample)']]},
+{id:'hasil',name:'HASIL KERJA MURID',c:'#86aef5',icon:'🎨',st:'🖼️ ✂️ 🌈 💖',d:'A gallery celebrating student creations.',rows:[['My Dream School','Poster (sample)'],['A Day in My Life','Comic strip (sample)'],['Letter to Myself','Writing (sample)']]}];
+const $=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const blank='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#e6defa"/><circle cx="50" cy="39" r="18" fill="#3552c8"/><path d="M17 100a33 36 0 0 1 66 0" fill="#3552c8"/></svg>');
+let photo=blank,active=0;
+const avatar=()=>`<img class="photo" src="${photo}" alt="Teacher profile photo">`;
+const school=`<svg class="hero" viewBox="0 0 320 170" role="img" aria-label="Illustration of a school"><circle cx="270" cy="34" r="20" fill="#ffd94a"/><path d="M60 70L160 20l100 50z" fill="#3552c8"/><rect x="72" y="70" width="176" height="85" fill="#fff0b0"/><circle cx="160" cy="54" r="13" fill="#ffffff"/><path d="M160 46v8h7" stroke="#3552c8" stroke-width="3" fill="none"/><path d="M142 155v-40a18 18 0 0 1 36 0v40z" fill="#3552c8"/><g fill="#b9a7ee"><path d="M88 86h32v26H88zM200 86h32v26h-32zM88 122h32v20H88zM200 122h32v20h-32z"/></g><g fill="#a9bd9a"><circle cx="40" cy="128" r="24"/><circle cx="282" cy="130" r="22"/></g><path d="M40 140v15M282 140v15" stroke="#54618c" stroke-width="5"/><rect y="155" width="320" height="6" rx="3" fill="#86aef5"/></svg>`;
+S.forEach((s,i)=>{
+ const t=document.createElement('button');t.textContent=s.name;t.onclick=()=>{if(location.hash){history.replaceState(null,'',location.pathname+location.search);route()}go(i)};$('tabs').append(t);
+ const a=document.createElement('article');a.className='card';a.style.setProperty('--k',s.c);a.style.setProperty('--s',s.c);
+ a.innerHTML=s.st.split(' ').map(e=>`<span class="st" aria-hidden="true">${e}</span>`).join('')+(i?`<div class="icon" aria-hidden="true">${s.icon}</div>`:school+avatar())+`<h2>${s.name}</h2><p>${s.d}</p><div class="go"><button>↗ Buka</button></div>`;
+ a.querySelector('.go button').onclick=()=>location.hash=s.id;
+ a.onclick=e=>{if(!e.target.closest('button,label,input'))go(i)};
+ $('track').append(a)});
+const cards=[...$('track').children],tabs=[...$('tabs').children];
+function go(i,instant){i=Math.max(0,Math.min(S.length-1,i));const c=cards[i];$('track').scrollTo({left:c.offsetLeft-($('track').clientWidth-c.offsetWidth)/2,behavior:instant||still?'auto':'smooth'});mark(i)}
+function mark(i){active=i;cards.forEach((c,n)=>c.classList.toggle('on',n==i));tabs.forEach((t,n)=>t.setAttribute('aria-current',n==i));
+ const t=tabs[i],nav=$('tabs');nav.scrollTo({left:t.offsetLeft-(nav.clientWidth-t.offsetWidth)/2,behavior:still?'auto':'smooth'});
+ document.body.style.setProperty('--c',S[i].c);$('count').textContent=`${i+1} of ${S.length}`;$('prev').disabled=!i;$('next').disabled=i==S.length-1}
+// Follow the user's swipe once scrolling settles.
+let timer;$('track').onscroll=()=>{clearTimeout(timer);timer=setTimeout(()=>{const tr=$('track');if(!tr.clientWidth)return;const mid=tr.scrollLeft+tr.clientWidth/2,d=c=>Math.abs(c.offsetLeft+c.offsetWidth/2-mid);mark(cards.indexOf(cards.reduce((a,b)=>d(b)<d(a)?b:a)))},90)};
+$('prev').onclick=()=>go(active-1);$('next').onclick=()=>go(active+1);
+$('track').onkeydown=e=>{const k={ArrowLeft:-1,ArrowRight:1}[e.key];if(k){e.preventDefault();go(active+k)}};
+function route(){if(location.hash=='#admin'){$('home').hidden=true;$('view').hidden=false;dashboard();return}const i=S.findIndex(s=>'#'+s.id==location.hash),s=S[i];$('home').hidden=!!s;$('view').hidden=!s;
+ if(!s){go(active,true);return}
+ mark(i);$('view').style.setProperty('--k',s.c);
+ $('view').innerHTML=`<button class="back">← Back to home</button><section class="panel"><h2>${s.name}</h2><p>${s.d}</p>${i?'':`${school}<div class="who">${avatar()}<h3>Cikgu Faqihah</h3></div>`}<ul class="rows">${s.rows.map(r=>`<li><b>${r[0]}</b><span>${r[1]}</span></li>`).join('')}</ul></section>`;
+ $('view').querySelector('.back').onclick=()=>{location.hash=''};scrollTo(0,0);publicView(s)}
+addEventListener('hashchange',route);addEventListener('resize',()=>go(active,true));
+// ===== Data layer =====
+let db,assets,dl,owner=false,yearId,tab=0,binOpen=false;
+const D={years:[],content:[],profile:[],admin:[]};
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const toast=m=>{const t=$('toast');t.textContent=m;t.hidden=false;clearTimeout(t.t);t.t=setTimeout(()=>t.hidden=true,5000)};
+const safe=fn=>async(...a)=>{try{await fn(...a)}catch(e){toast('Not completed: '+(e.message||e.code))}};
+const years=()=>[...(D.years.some(y=>y.id=='y2027')?[]:[{id:'y2027',name:'2027'}]),...D.years].sort((a,b)=>b.name.localeCompare(a.name));
+const curYear=()=>yearId||(years().find(y=>!y.archived)||years()[0]).id;
+const live=(c,f)=>D[c].filter(x=>!x.deleted&&f(x));
+const adm=type=>live('admin',x=>x.type==type&&x.year==curYear());
+async function load(){if(!db)return;for(const c of Object.keys(D)){if(c=='admin'&&!owner)continue;const q=await db.collection(c).limit(1000).get();D[c]=q.docs.map(d=>({...d.data(),id:d.id}));if(q.size==1000)toast('Storage view is full (1000 records). Ask for an upgrade before adding more.')}}
+const newId=c=>db.collection(c).doc().id;
+async function put(c,o){const{id,...body}=o;await db.doc(c+'/'+id).set(body);const i=D[c].findIndex(x=>x.id==id);i<0?D[c].push({...o}):D[c][i]={...o}}
+async function drop(c,id){await db.doc(c+'/'+id).delete();D[c]=D[c].filter(x=>x.id!=id)}
+// ===== Reusable dialog, form, files =====
+function dialog(title,html,ok='Save'){return new Promise(done=>{const d=$('dlg');d.innerHTML=`<h3>${esc(title)}</h3>${html}<div class="bar"><button value="0">Cancel</button>${ok?`<button class="primary" value="1">${ok}</button>`:''}</div>`;d.onclick=e=>{const v=e.target.value;if(e.target.tagName=='BUTTON'){d.close();done(v=='1'?d:null)}};d.oncancel=()=>done(null);d.showModal()})}
+const sure=(m,ok='Delete')=>dialog('Please confirm',`<p>${esc(m)}</p>`,ok);
+async function form(title,fields,v={}){const d=await dialog(title,fields.map(([k,label,type='text',opts])=>{const a=`data-k="${k}"`;
+ return `<label>${label}${type=='select'?`<select ${a}>${opts.map(([o,n])=>`<option value="${esc(o)}"${o==v[k]?' selected':''}>${esc(n)}</option>`).join('')}</select>`:type=='area'?`<textarea ${a} rows="3">${esc(v[k])}</textarea>`:type=='check'?`<input type="checkbox" ${a}${v[k]?' checked':''}>`:`<input type="${type}" ${a} value="${type=='file'?'':esc(v[k])}">`}</label>`}).join(''));
+ if(!d)return;const o={};d.querySelectorAll('[data-k]').forEach(e=>o[e.dataset.k]=e.type=='checkbox'?e.checked:e.type=='file'?e.files[0]:e.value.trim());return o}
+async function upload(file){if(!assets)throw Error('File uploads are not available here');toast('Uploading…');const r=await assets.upload(file);toast('Uploaded');return{fileId:r.id,fileName:file.name}}
+async function save(filename,data){if(!dl)return toast('Downloads are not available here');await dl.save({filename,data})}
+async function getFile(x){const r=await fetch('/_blob/'+x.fileId);if(!r.ok)throw Error('File not found');await save(x.fileName,await r.blob())}
+function preview(x){const u='/_blob/'+encodeURIComponent(x.fileId),n=x.fileName.toLowerCase();dialog(x.fileName,/\.(png|jpe?g|gif|webp|svg)$/.test(n)?`<img src="${u}" alt="">`:/\.(mp4|webm|mov)$/.test(n)?`<video src="${u}" controls></video>`:`<iframe src="${u}" title="Preview"></iframe><p><a href="${u}" target="_blank">Open in new tab</a></p>`,'')}
+const csv=(name,rows)=>save(name,'\ufeff'+rows.map(r=>r.map(v=>{v=String(v??'');if(/^[=+\-@]/.test(v))v="'"+v;return `"${v.replace(/"/g,'""')}"`}).join(',')).join('\r\n'));
+// ===== Public section views =====
+function itemHTML(x,admin){return `<li data-id="${x.id}"><div><b>${esc(x.title||x.name)}</b>${x.private?' 🔒':''}<br><span>${esc(x.desc)}</span></div><div class="bar">${x.fileId?'<button data-a="view">Preview</button><button data-a="get">Download</button>':''}${/^https:\/\//.test(x.link)?`<a href="${esc(x.link)}" target="_blank" rel="noopener">Open link</a>`:''}${admin?'<button data-a="edit">Edit</button><button data-a="del">Delete</button>':''}</div></li>`}
+function wireFiles(el){el.addEventListener('click',safe(async e=>{const a=e.target.dataset.a,li=e.target.closest('[data-id]');if(!li||a!='view'&&a!='get')return;const x=[...D.content,...D.admin].find(i=>i.id==li.dataset.id);a=='view'?preview(x):await getFile(x)}))}
+const yearSelect=()=>`<select class="year" aria-label="Academic year">${years().map(y=>`<option value="${esc(y.id)}"${y.id==curYear()?' selected':''}>${esc(y.name)}${y.archived?' (archived)':''}</option>`).join('')}</select>`;
+function publicView(s){const panel=$('view').querySelector('.panel');if(!panel)return;
+ if(s.id=='profil'){const p=D.profile[0];if(!p)return;panel.querySelectorAll('.rows span').forEach((e,i)=>e.textContent=[p.full,p.subject,p.school,years().find(y=>y.id==curYear()).name][i]||e.textContent);return}
+ const list=panel.querySelector('.rows');
+ if(['markah','senarai','pbd'].includes(s.id))list.innerHTML='<li>Student records are private and kept in the admin dashboard.</li>';
+ if(['markah','senarai'].includes(s.id))return;
+ const items=live('content',x=>x.sec==s.id&&x.year==curYear());
+ list.insertAdjacentHTML('beforebegin',`<div class="bar">${yearSelect()}<input type="search" placeholder="Search" aria-label="Search"></div>`);
+ const draw=q=>{const f=items.filter(x=>(x.title+x.desc+x.fileName).toLowerCase().includes(q));list.innerHTML=f.map(x=>itemHTML(x)).join('')||'<li>Nothing found.</li>'};
+ if(items.length)draw('');else if(s.id!='pbd')list.insertAdjacentHTML('afterbegin','<li><span>Sample content until materials are added for this year.</span></li>');
+ panel.querySelector('[type=search]').oninput=e=>items.length&&draw(e.target.value.toLowerCase());
+ panel.querySelector('.year').onchange=e=>{yearId=e.target.value;route()};wireFiles(list)}
+// ===== Dashboard =====
+const TABS=[['Teacher Profile'],['DSKP','dskp'],['RPT','rpt'],['RPH','rph'],['PBD','pbd'],['Questions','soalan'],['Marks'],['Class Timetable','jadual'],['Classes & Students'],['Students’ Work','hasil'],['Years & Backup'],['Recycle bin']];
+function dashboard(){const v=$('view');
+ if(!owner){v.innerHTML=`<section class="panel"><h2>Admin only</h2><p>${db?'This account is not the website owner.':'Sign in with the owner’s Claude account and reopen this page. Checking can take a moment.'}</p></section>`;return}
+ v.innerHTML=`<div class="bar"><a href="#">← Website</a>${yearSelect()}</div><div class="bar menu">${TABS.map((t,i)=>`<button data-t="${i}" aria-pressed="${i==tab}">${t[0]}</button>`).join('')}</div><section class="panel" style="--k:#b9a7ee"><h2>${TABS[tab][0]}</h2><div id="body"></div></section>`;
+ v.querySelector('.year').onchange=e=>{yearId=e.target.value;dashboard()};
+ v.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{tab=+b.dataset.t;dashboard()});
+ const body=$('body'),[name,sec]=TABS[tab];
+ if(!tab)profileTab(body);else if(name=='Marks')records(body,'mark');else if(sec=='pbd'){records(body,'pbd');materials(body,sec)}else if(sec)materials(body,sec);else if(name=='Classes & Students')classes(body);else if(tab==10)backup(body);else bin(body)}
+// One list with add, search, edit and delete, used by every section.
+function listBox(host,{title,items,label,edit,c,extra=''}){const box=document.createElement('div');box.innerHTML=`<div class="bar"><button class="primary" data-a="add">+ Add ${title}</button>${extra}<input type="search" placeholder="Search name, class or title" aria-label="Search ${title}"></div><ul class="rows"></ul>`;host.append(box);
+ const ul=box.querySelector('ul'),q=box.querySelector('input');
+ const draw=()=>{ul.innerHTML=items().map(x=>({...x,...label(x)})).filter(x=>(x.title+' '+x.desc+' '+(x.fileName||'')).toLowerCase().includes(q.value.toLowerCase())).map(x=>itemHTML(x,true)).join('')||'<li>No records yet.</li>'};
+ q.oninput=draw;draw();wireFiles(ul);
+ box.addEventListener('click',safe(async e=>{const a=e.target.dataset.a,id=e.target.closest('[data-id]')?.dataset.id,x=items().find(i=>i.id==id);
+  if(a=='add'||a=='edit'){await edit(x);draw()}
+  if(a=='del'&&await sure('Move this to the Recycle bin? You can restore it later.')){const col=typeof c=='function'?c(x):c;await put(col,{...x,deleted:true});draw()}}));return box}
+function materials(host,sec){const all=()=>[...D.content,...D.admin].filter(x=>!x.deleted&&x.sec==sec&&x.year==curYear());const col=x=>x.private?'admin':'content';
+ host.insertAdjacentHTML('beforeend','<p>Visitors can see items unless you tick Private. Upload PDF, images, video, CSV or text. For Word, Excel, PowerPoint or audio, paste a Google Drive or OneDrive link.</p>');
+ listBox(host,{title:'item',items:all,c:col,label:x=>({desc:[x.desc,x.fileName].filter(Boolean).join(' · ')}),edit:async x=>{
+  const old=x&&[...D.content,...D.admin].find(i=>i.id==x.id),f=await form(old?'Edit item':'Add item',[['title','Title'],['desc','Description','area'],['link','Link (https://)','url'],['file',old?.fileId?'Replace file':'Upload file','file'],...(old?.fileId?[['nofile','Remove current file','check']]:[]),['private','Private (only me)','check']],old);
+  if(!f)return;const{file,nofile,...rest}=f;if(!rest.title)return toast('A title is needed');
+  const o={...old,...rest,id:old?.id||newId('content'),sec,year:curYear()};if(nofile)delete o.fileId,delete o.fileName;if(file)Object.assign(o,await upload(file));
+  await put(col(o),o);if(old&&col(old)!=col(o))await drop(col(old),o.id)}})}
+function profileTab(h){const p=D.profile[0]||{id:'main',full:'Siti Nur Faqihah binti Imran',subject:'English Language',school:'SMK Sri Tanjung'};
+ h.innerHTML=`${avatar()}<p>${esc(p.full)}<br>${esc(p.subject)}<br>${esc(p.school)}</p><button class="primary">Edit profile</button>`;
+ h.querySelector('button').onclick=safe(async()=>{const f=await form('Teacher profile',[['full','Full name'],['subject','Subject'],['school','School'],['file','New photo','file']],p);if(!f)return;const{file,...rest}=f,o={...p,...rest};if(file)o.photoId=(await upload(file)).fileId;await put('profile',o);setPhoto();dashboard()})}
+const classOpts=()=>[['','No class'],...adm('class').map(c=>[c.id,c.name])];
+const className=id=>adm('class').find(c=>c.id==id)?.name||'No class';
+async function editClass(x){const f=await form('Class',[['name','Class name']],x);if(f?.name)await put('admin',{...x,...f,id:x?.id||newId('admin'),type:'class',year:curYear()})}
+async function editStudent(x){const f=await form('Student',[['name','Full name'],['classId','Class','select',classOpts()],['gender','Gender'],['note','Notes','area']],x);if(f?.name)await put('admin',{...adm('student').find(s=>s.id==x?.id),...f,id:x?.id||newId('admin'),type:'student',year:curYear()})}
+// listBox passes display fields, so always edit and delete the stored record.
+const stored=x=>x&&D.admin.find(i=>i.id==x.id);
+function classes(h){const redraw=async(fn,x)=>{await fn(stored(x));dashboard()};
+ const wrap=(title,type,label,fn,extra)=>listBox(h,{title,extra,items:()=>adm(type),c:'admin',label,edit:x=>redraw(fn,x)});
+ wrap('class','class',c=>({title:c.name,desc:adm('student').filter(s=>s.classId==c.id).length+' students'}),editClass);
+ const b=wrap('student','student',s=>({title:s.name,desc:className(s.classId)+(s.gender?' · '+s.gender:'')}),editStudent,'<label class="btn">Import Excel/CSV<input type="file" accept=".csv,.xlsx,.xls"></label><button data-x>Export CSV</button>');
+ b.querySelector('[data-x]').onclick=safe(()=>csv('students.csv',[['name','class','gender','note'],...adm('student').map(s=>[s.name,className(s.classId),s.gender,s.note])]));
+ b.querySelector('[type=file]').onchange=safe(async e=>{const wb=XLSX.read(await e.target.files[0].arrayBuffer()),rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{defval:''}).map(r=>Object.fromEntries(Object.entries(r).map(([k,v])=>[k.trim().toLowerCase(),String(v).trim()]))).filter(r=>r.name);
+  if(!rows.length)return toast('No rows found. The first row needs the headings name, class, gender, note.');
+  if(!await sure(`Import ${rows.length} students? Matching names in the same class are updated.`,'Import'))return;
+  for(const r of rows){let c=adm('class').find(c=>c.name==r.class);if(!c&&r.class){c={id:newId('admin'),type:'class',name:r.class,year:curYear()};await put('admin',c)}
+   const old=adm('student').find(s=>s.name==r.name&&(s.classId||'')==(c?.id||''));await put('admin',{...old,id:old?.id||newId('admin'),type:'student',year:curYear(),name:r.name,classId:c?.id||'',gender:r.gender||old?.gender||'',note:r.note||old?.note||''})}
+  toast('Import finished');dashboard()})}
+let classFilter='';
+function records(h,kind){const stu=id=>adm('student').find(s=>s.id==id);
+ const items=()=>adm(kind).filter(r=>!classFilter||stu(r.sid)?.classId==classFilter);
+ h.insertAdjacentHTML('beforeend',`<div class="bar"><select aria-label="Class">${[['','All classes'],...classOpts().slice(1)].map(([v,n])=>`<option value="${v}"${v==classFilter?' selected':''}>${esc(n)}</option>`).join('')}</select></div><div class="chart"></div>`);
+ h.querySelector('select').onchange=e=>{classFilter=e.target.value;dashboard()};
+ const chart=()=>{const r=items();let bars;if(kind=='pbd')bars=[1,2,3,4,5,6].map(n=>{const k=r.filter(x=>x.value==n).length;return['TP'+n,k,r.length?k/r.length*100:0]});else bars=[...new Set(r.map(x=>x.title))].map(t=>{const g=r.filter(x=>x.title==t),m=g.reduce((a,x)=>a+ +x.value,0)/g.length;return[t+' (average)',m.toFixed(1),m]});
+  h.querySelector('.chart').innerHTML=bars.map(([n,v,w])=>`<div>${esc(n)}: <b>${v}</b><i style="width:${w}%"></i></div>`).join('')};chart();
+ const b=listBox(h,{title:kind=='pbd'?'PBD record':'mark',items,c:'admin',extra:'<button data-x>Export CSV</button>',label:r=>({title:stu(r.sid)?.name||'Removed student',desc:`${className(stu(r.sid)?.classId)} · ${r.title} · ${kind=='pbd'?'TP':''}${r.value}`}),edit:async x=>{
+  const old=stored(x),list=adm('student').filter(s=>!classFilter||s.classId==classFilter);if(!list.length)return toast('Add students first, under Classes & Students.');
+  const f=await form(kind=='pbd'?'PBD record':'Mark',[['sid','Student','select',list.map(s=>[s.id,s.name+' — '+className(s.classId)])],['title',kind=='pbd'?'Skill or standard':'Assessment name'],kind=='pbd'?['value','Level','select',[1,2,3,4,5,6].map(n=>[n,'TP'+n])]:['value','Mark (0–100)','number']],old);
+  if(!f)return;if(!f.title||f.value===''||f.value<0||f.value>100)return toast('Enter a name and a mark from 0 to 100.');await put('admin',{...old,...f,id:old?.id||newId('admin'),type:kind,year:curYear()});chart()}});
+ b.addEventListener('click',e=>e.target.dataset.a=='del'&&$('dlg').addEventListener('close',()=>setTimeout(chart,800),{once:true}));
+ b.querySelector('[data-x]').onclick=safe(()=>csv(kind+'.csv',[['student','class','year','title','value'],...items().map(r=>[stu(r.sid)?.name,className(stu(r.sid)?.classId),years().find(y=>y.id==curYear()).name,r.title,r.value])]))}
+function backup(h){h.innerHTML=`<div class="bar"><button class="primary" data-n>+ New year</button><button data-r>Rename year</button><button data-h>Archive / unarchive</button></div><p>These act on the year chosen at the top. Creating a year never changes older ones.</p><div class="bar"><button class="primary" data-b>Download backup</button><label class="btn">Restore backup<input type="file" accept=".json"></label></div><p>The backup holds records and file names, not the files. Keep your original files. It includes private student data, so store it safely.</p>`;
+ const yr=()=>years().find(y=>y.id==curYear());
+ const name=async o=>{const f=await form('Academic year',[['name','Year']],o);if(!f?.name)return;if(years().some(y=>y.name==f.name&&y.id!=o?.id))return toast('That year already exists');const y={...o,name:f.name,id:o?.id||newId('years')};await put('years',y);yearId=y.id;dashboard()};
+ h.querySelector('[data-n]').onclick=safe(()=>name());h.querySelector('[data-r]').onclick=safe(()=>name(yr()));
+ h.querySelector('[data-h]').onclick=safe(async()=>{await put('years',{...yr(),archived:!yr().archived});dashboard()});
+ h.querySelector('[data-b]').onclick=safe(async()=>{await load();await save('faqihah-backup.json',JSON.stringify(D))});
+ h.querySelector('[type=file]').onchange=safe(async e=>{const j=JSON.parse(await e.target.files[0].text()),list=Object.keys(D).flatMap(c=>(j[c]||[]).filter(o=>/^[\w-]+$/.test(o.id)).map(o=>[c,o]));
+  if(!list.length)return toast('This is not a backup file');if(!await sure(`Restore ${list.length} records? Records with the same ID are overwritten. Nothing is deleted.`,'Restore'))return;
+  for(const[c,o]of list)await put(c,o);toast('Restore finished');setPhoto();dashboard()})}
+function bin(h){const all=['content','admin'].flatMap(c=>D[c].filter(x=>x.deleted).map(x=>[c,x]));
+ h.innerHTML=`<ul class="rows">${all.map(([c,x],i)=>`<li><span>${esc(x.title||x.name||x.type)}</span><div class="bar"><button data-i="${i}">Restore</button><button data-i="${i}" data-f>Delete forever</button></div></li>`).join('')||'<li>The bin is empty.</li>'}</ul>`;
+ h.querySelectorAll('[data-i]').forEach(b=>b.onclick=safe(async()=>{const[c,x]=all[b.dataset.i];if('f'in b.dataset){if(!await sure('This cannot be undone. Delete forever?'))return;await drop(c,x.id)}else await put(c,{...x,deleted:false});dashboard()}))}
+function setPhoto(){const id=D.profile[0]?.photoId;if(id){photo='/_blob/'+encodeURIComponent(id);document.querySelectorAll('.photo').forEach(p=>p.src=photo)}}
+(async()=>{if(!window.claude?.use)return;try{const[d,a,l,u]=await Promise.all(['db','assets','downloads','user'].map(n=>claude.use(n)));db=d;assets=a;dl=l;owner=!!(db&&u&&await u.isOwner());await load();setPhoto();if(location.hash)route()}catch(e){toast('Saved content could not be loaded. Reload to try again.')}})();
+mark(0);route();
+</script>
+</body>
+</html>
